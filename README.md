@@ -1,34 +1,23 @@
-# Autonomous DeFi Infrastructure
+# AHA: Autonomous Housekeeper
+## Operational Excellence for Decentralized Finance
 
-This repository contains a mobile-first DeFi infrastructure stack for smart contract development, simulation, telemetry, and adversarial validation. 
+### The Manifesto
+The transition from manual interaction to autonomous systems is not a luxury—it is an institutional necessity. **AHA** (Autonomous Housekeeper) is a modular, fail-safe infrastructure designed to bridge the gap between speculative trading and professional-grade capital management.
 
-## Project layout
+### Our Core Philosophy
+1.  **Computational Vigilance:** We believe that code should not just execute; it should monitor, audit, and judge its own performance in real-time.
+2.  **Safety-First Governance:** The default state of a system should be "Halt" when parameters drift. We prioritize asset preservation over aggressive execution.
+3.  **Modular Transparency:** Institutional trust is built on visibility. Every decision is logged, auditable, and traceable to specific market telemetry.
 
-- `invariant_engine/` - protocol invariants and safety checks
-- `drift_watchdog/` - performance and regime drift detection
-- `adversarial_auditor/` - adversarial simulation and validation
-- `simulation_runner/` - fork simulation and execution replay
-- `economic_breaker/` - profitability and risk analysis
-- `pr_generator/` - pull request generation and patching
-- `safe_mode/` - emergency shutdown and recovery controls
-- `telemetry/` - event ingestion, storage, and reporting
+### The Architecture
+AHA is built on four pillars of integrity:
+* **Telemetry:** Real-time data ingestion for market awareness.
+* **Invariant Engine:** Hard-coded safety rules that cannot be bypassed.
+* **Adversarial Auditor:** Constant stress-testing against market anomalies.
+* **Safe Mode:** An automated governance loop that protects liquidity during periods of volatility.
 
-## Setup
+### Why AHA?
+In an ecosystem defined by volatility, the winner is not the most aggressive actor, but the most resilient. AHA is not just a tool—it is the governance layer that ensures your capital is managed with the discipline of a traditional institution and the velocity of an autonomous protocol.
 
-1. Install Termux packages and Foundry/Rust toolchains.
-2. Configure SSH for GitHub access.
-3. Configure `.env` for secrets (do not commit to Git).
-
-## Collaboration
-
-- Use feature branches for all work.
-- Run invariants and simulation tests before merging.
-- Keep the `telemetry` pipeline clean for AI analysis.
-
-## Safety
-The system treats AI outputs as advisory only. Capital movement and contract deployment must remain behind deterministic on-chain controls.
-
-## Author
-**Cory Scott Hodson**  
-Principal Blockchain Engineer | Security Researcher
-
+---
+*Built by: Cory Scott Hodson*
