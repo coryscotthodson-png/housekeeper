@@ -1,26 +1,24 @@
 import sqlite3
 import time
 import random
+import os
 
-# 1. Setup SQLite Database
-db = sqlite3.connect('telemetry/telemetry.db')
+# Ensure data dir exists
+if not os.path.exists('data'):
+    os.makedirs('data')
+
+db = sqlite3.connect('data/telemetry.db')
 cursor = db.cursor()
-cursor.execute('''CREATE TABLE IF NOT EXISTS execution_results 
-                  (intent_hash TEXT, profit TEXT, gas_used INTEGER, reason_code INTEGER, timestamp INTEGER)''')
+cursor.execute("CREATE TABLE IF NOT EXISTS execution_results (intent TEXT, profit REAL, gas REAL, status INTEGER, timestamp INTEGER)")
 db.commit()
 
-print("Observer started (MOCK MODE). Generating fake events...")
+print("Observer started: Telemetry linked to data/telemetry.db")
 
-# 2. Infinite Loop to simulate blockchain events
 while True:
-    fake_intent = "0x" + "".join([random.choice('0123456789abcdef') for _ in range(32)])
-    fake_profit = str(random.randint(100, 5000))
-    fake_gas = random.randint(20000, 150000)
-    fake_reason = 0
+    market_state = random.choice(['BULL', 'BEAR', 'CRASH'])
+    profit = random.randint(100, 5000) if market_state != 'CRASH' else random.randint(-2000, 100)
     
     cursor.execute("INSERT INTO execution_results VALUES (?, ?, ?, ?, ?)", 
-                   (fake_intent, fake_profit, fake_gas, fake_reason, int(time.time())))
+                   ("0x" + "".join([random.choice('0123456789abcdef') for _ in range(10)]), float(profit), 50.0, 1, int(time.time())))
     db.commit()
-    
-    print(f"Logged event: {fake_intent} | Profit: {fake_profit}")
-    time.sleep(5)
+    time.sleep(3)

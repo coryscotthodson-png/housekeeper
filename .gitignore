@@ -1,0 +1,15 @@
+# Secrets & Environments
+.housekeeper_env
+*.key
+.env
+
+# Build Artifacts
+out/
+cache/
+broadcast/
+cache/
+
+# System Files
+.DS_Store
+__pycache__/
+*.pyc
