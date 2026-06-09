@@ -13,3 +13,5 @@ cache/
 .DS_Store
 __pycache__/
 *.pyc
+telemetry/telemetry.db
+emergency_log.txt
