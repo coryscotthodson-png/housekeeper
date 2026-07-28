@@ -21,7 +21,7 @@ def build_typed_data(intent_data, chain_id, contract_address):
         },
         "primaryType": "Intent",
         "domain": {
-            "name": "HousekeeperExecutionGate",
+            "name": "Housekeeper",
             "version": "1",
             "chainId": chain_id,
             "verifyingContract": contract_address,
